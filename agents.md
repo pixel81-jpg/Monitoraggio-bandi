@@ -1,0 +1,31 @@
+# Linee guida per agenti AI — Monitoraggio Bandi
+
+Questo file definisce le regole operative per qualsiasi agente AI che lavora sul repository `Monitoraggio-bandi`.
+
+## 1. Avviso obbligatorio prima della prima modifica
+
+- **La prima volta che stai per effettuare un cambiamento** (all'inizio di una sessione o prima della prima modifica ai file del repository), **avvisa sempre l'utente** spiegando brevemente quali file intendi modificare e perché, prima di applicare la modifica.
+
+## 2. Metodologia di lavoro: TDD per aree funzionali
+
+Ogni nuova funzionalità, modifica o correzione di bug deve seguire il **Test-Driven Development (TDD)** organizzato per **aree funzionali**:
+
+1. **Red**: scrivi prima i test automatici per l'area funzionale coinvolta e verifica che falliscano.
+2. **Green**: scrivi il codice minimo necessario a far passare i test.
+3. **Refactor**: migliora leggibilità e struttura mantenendo tutti i test verdi.
+
+### Aree funzionali del progetto
+
+| Area funzionale | File principali | Responsabilità |
+| --- | --- | --- |
+| **Scraping e raccolta link** | `monitor.py` (`fetch_page_items`, `KEYWORDS`) | Scaricamento pagine, rimozione elementi rumorosi, estrazione e filtro dei link pertinenti, calcolo hash del testo. |
+| **Gestione stato e notifiche** | `monitor.py` (`main`, `send_email`), `state.json` | Confronto tra stato precedente e nuovo, aggiornamento di `state.json`, composizione e invio email di riepilogo. |
+| **Configurazione portali** | `sites.json` | Elenco degli enti e degli URL monitorati. |
+| **Dashboard HTML e filtri** | `index.html` | Caricamento di `sites.json` e `state.json`, classificazione lato client (`inferArea`, `inferCategory`), filtri rapidi e combinati (ricerca, area, ente, categoria), rendering delle card. |
+| **Automazione GitHub Actions** | `.github/workflows/blank.yml` | Esecuzione schedulata quotidiana di `monitor.py` e commit automatico di `state.json`. |
+
+## 3. Regole generali
+
+- Non modificare `state.json` manualmente se non richiesto esplicitamente (viene aggiornato dal workflow automatico).
+- Mantieni le modifiche piccole, mirate all'area funzionale richiesta e facilmente verificabili.
+- Esegui sempre i test dell'area funzionale modificata (e della suite esistente) prima di fare commit.
