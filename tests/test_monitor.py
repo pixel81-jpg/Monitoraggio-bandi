@@ -152,6 +152,20 @@ class TestEmailTemplate(unittest.TestCase):
         self.assertIn("Timeout &lt;504&gt;", html_out)
         self.assertIn("https://pixel81-jpg.github.io/Monitoraggio-bandi/", html_out)
 
+    def test_send_test_email_calls_sender_with_rendered_template(self):
+        sent = []
+
+        def fake_sender(subject, body):
+            sent.append((subject, body))
+
+        monitor.send_test_email(sender=fake_sender)
+
+        self.assertEqual(len(sent), 1)
+        subject, body = sent[0]
+        self.assertIn("[TEST]", subject)
+        self.assertIn("<!DOCTYPE html>", body)
+        self.assertIn("Monitoraggio Bandi", body)
+
 
 if __name__ == "__main__":
     unittest.main()

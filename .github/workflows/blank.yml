@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "0 7 * * *"
   workflow_dispatch:
+    inputs:
+      test_email:
+        description: "Invia solo una email di test (senza modificare state.json)"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -27,9 +33,15 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-        run: python monitor.py
+        run: |
+          if [ "${{ inputs.test_email }}" = "true" ]; then
+            python monitor.py --test-email
+          else
+            python monitor.py
+          fi
 
       - name: Salva nuovo stato
+        if: ${{ inputs.test_email != true }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

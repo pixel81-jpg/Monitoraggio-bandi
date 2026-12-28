@@ -3,6 +3,7 @@ import json
 import os
 import re
 import smtplib
+import sys
 import hashlib
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -324,7 +325,49 @@ def send_email(subject: str, html_body: str):
         server.sendmail(smtp_user, mail_to, msg.as_string())
 
 
-def main():
+def send_test_email(sender=send_email):
+    sample_updates = [
+        {
+            "name": "Regione Siciliana - La Regione Informa",
+            "url": "https://www.regione.sicilia.it/la-regione-informa",
+            "new_links": [
+                (
+                    "https://www.regione.sicilia.it/la-regione-informa/bando-step-pubblicata-graduatoria-provvisoria-disponibili-315-milioni",
+                    "Bando STEP: pubblicata graduatoria provvisoria, disponibili 315 milioni",
+                ),
+                (
+                    "https://www.regione.sicilia.it/la-regione-informa/lavoro-piu-incentivi-alle-imprese-assumere-schifani-occupazione-stabile-qualificata",
+                    "Lavoro, più incentivi alle imprese per assumere",
+                ),
+            ],
+        },
+        {
+            "name": "Regione Lombardia - Sostegno alle imprese",
+            "url": "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese",
+            "new_links": [
+                (
+                    "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese/basket-bond-lombardia---proroga-dei-termini",
+                    "Basket Bond Lombardia – Proroga dei termini",
+                ),
+            ],
+        },
+        {
+            "name": "Portale di esempio (avviso errore)",
+            "url": "https://www.irfis.it/",
+            "error": "Esempio di segnalazione errore temporaneo (ReadTimeout)",
+        },
+    ]
+    email_html = render_email_html(sample_updates)
+    sender("[TEST] Aggiornamento Bandi & Finanziamenti", email_html)
+    print("Email di test inviata con successo.")
+
+
+def main(argv=None):
+    args = sys.argv[1:] if argv is None else argv
+    if "--test-email" in args:
+        send_test_email()
+        return
+
     with open(SITES_FILE, "r", encoding="utf-8") as f:
         sites = json.load(f)
 
