@@ -1,28 +1,26 @@
 {
   "https://www.regione.sicilia.it/": {
     "links": {
-      "https://www.regione.sicilia.it/index%2ephp/istituzioni/servizi-informativi/bandi?f%5B0%5D=expired%3A0": "Bandi e avvisi pubblici",
+      "https://www.regione.sicilia.it/index%2Ephp/istituzioni/servizi-informativi/bandi?f%5B0%5D=expired%3A0": "Bandi e avvisi pubblici",
       "https://www.regione.sicilia.it/la-regione-informa/lavoro-piu-incentivi-alle-imprese-assumere-schifani-occupazione-stabile-qualificata": "Lavoro, più incentivi alle imprese per assumere. Schifani: «Occupazione stabile e qualificata»",
       "https://www.regione.sicilia.it/la-regione-informa/bando-step-pubblicata-graduatoria-provvisoria-disponibili-315-milioni": "Leggi di più",
-      "https://www.regione.sicilia.it/la-regione-informa/almaviva-tamajo-firma-decreto-selezione-ex-lavoratori": "Leggi di più",
-      
+      "https://dati.regione.sicilia.it/il-dati-sui-progetti-del-pnrr-della-regione-siciliana/": "Approfondisci",
       "https://www.regione.sicilia.it/la-regione-informa/avviso-pubblico-contributi-straordinari-danni-causati-ciclone-harry": "Leggi di più"
     },
-    "hash": "1d11f2669120f0e40f4da1482b66d013174b4b995ae6cb63dd927bd93634d5cf"
+    "hash": "513c33db43668e57c3ec635a551638c71b555d1f550133eee700163f17869829"
   },
   "https://www.regione.sicilia.it/la-regione-informa": {
     "links": {
       "https://www.regione.sicilia.it/istituzioni/servizi-informativi/bandi?f%5B0%5D=expired%3A0": "Bandi e avvisi pubblici",
       "https://www.regione.sicilia.it/la-regione-informa/avvisi-pubblici-vendita-bene-immobile-alloggio-proprieta-regionale-siti-nei-comuni-paterno-messina": "Leggi di più",
       "https://www.regione.sicilia.it/la-regione-informa/avviso-convocazione-esami-patente-nautica-13012027-presso-molo-trapezoidale-porto-palermo": "Leggi di più",
-      "https://www.regione.sicilia.it/la-regione-informa/annullamento-dds-n-5262-01122026-contestuale-contributo-annuo-alle-universita-studi-catania-messina-palermo-borse-studio-scuole-specializzazione-area-sanitaria-non-medica": "Leggi di più",
-      "https://www.regione.sicilia.it/la-regione-informa/contributo-annuo-alle-universita-studi-catania-messina-palermo-borse-studio-scuole-specializzazione-area-sanitaria-non-medica-relativamente-biologi-chimici-l-anno-accademico-2025": "Leggi di più"
+      "https://www.regione.sicilia.it/la-regione-informa/annullamento-dds-n-5262-01122026-contestuale-contributo-annuo-alle-universita-studi-catania-messina-palermo-borse-studio-scuole-specializzazione-area-sanitaria-non-medica": "Leggi di più"
     },
-    "hash": "07d0e57f22f0ffb02d6170719a84fa29dfc06f1574975c90fb47296a4e325888"
+    "hash": "2d7524552c46a077e7585f042efb5f4f1657fb31b0d997e66589199a4831cb3b"
   },
   "https://www.regione.sicilia.it/istituzioni/regione/strutture-regionali/assessorato-attivita-produttive/dipartimento-attivita-produttive": {
     "links": {
-      "https://www.regione.sicilia.it/index%2ephp/istituzioni/servizi-informativi/bandi?f%5B0%5D=expired%3A0": "Bandi e avvisi pubblici"
+      "https://www.regione.sicilia.it/index%2Ephp/istituzioni/servizi-informativi/bandi?f%5B0%5D=expired%3A0": "Bandi e avvisi pubblici"
     },
     "hash": "74fcb570b2d65267c0f657db5caa40ba46a86f1d3f3f9b163b4b10ea16d48f2f"
   },
