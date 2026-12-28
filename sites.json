@@ -1,0 +1,14 @@
+[
+  { "name": "Regione Siciliana - Home", "url": "https://www.regione.sicilia.it/" },
+  { "name": "Regione Siciliana - La Regione Informa", "url": "https://www.regione.sicilia.it/la-regione-informa" },
+  { "name": "Dipartimento Attività Produttive Sicilia", "url": "https://www.regione.sicilia.it/istituzioni/regione/strutture-regionali/assessorato-attivita-produttive/dipartimento-attivita-produttive" },
+  { "name": "MiMIT - Home", "url": "https://www.mimit.gov.it/it/" },
+  { "name": "MiMIT - Incentivi in evidenza", "url": "https://www.mimit.gov.it/index.php/it/incentivi-mise/incentivi-in-evidenza" },
+  { "name": "IRFIS", "url": "https://www.irfis.it/" },
+  { "name": "Invitalia - Incentivi e strumenti", "url": "https://www.invitalia.it/per-le-imprese/incentivi-e-strumenti" },
+  { "name": "Camera di Commercio del Sud Est Sicilia", "url": "https://ctrgsr.camcom.gov.it/" },
+  { "name": "Camera di Commercio di Vicenza - Bandi", "url": "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/" },
+  { "name": "Regione Veneto - Bandi", "url": "https://bandi.regione.veneto.it/Public/Elenco?Tipo=1" },
+  { "name": "Camera di Commercio Milano Monza Brianza Lodi", "url": "https://www.milomb.camcom.it/interventi-e-progetti-per-il-sistema-economico" },
+  { "name": "Regione Lombardia - Sostegno alle imprese", "url": "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese" }
+]
