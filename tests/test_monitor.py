@@ -1,0 +1,123 @@
+import unittest
+import monitor
+
+
+class TestMonitorScraping(unittest.TestCase):
+    def test_normalize_url_strips_fragment_and_tracking_params(self):
+        self.assertEqual(
+            monitor.normalize_url("https://example.it/bando-2026#main"),
+            "https://example.it/bando-2026",
+        )
+        self.assertEqual(
+            monitor.normalize_url("https://example.it/archivio?id=188&utm_source=news&fbclid=123"),
+            "https://example.it/archivio?id=188",
+        )
+        self.assertEqual(
+            monitor.normalize_url("https://www.regione.sicilia.it/index%2Ephp/bandi"),
+            "https://www.regione.sicilia.it/index.php/bandi",
+        )
+
+    def test_parse_page_items_preserves_spaces_between_nested_tags(self):
+        html = """
+        <html><body>
+          <main>
+            <a href="/notizie/net-zero-decreto">
+              <span>24 Dicembre 2026</span><strong>Net Zero, Urso trasmette il decreto</strong>
+            </a>
+          </main>
+        </body></html>
+        """
+        result = monitor.parse_page_items(html, "https://www.mimit.gov.it/it/")
+        self.assertIn("https://www.mimit.gov.it/notizie/net-zero-decreto", result["links"])
+        title = result["links"]["https://www.mimit.gov.it/notizie/net-zero-decreto"]
+        self.assertEqual(title, "24 Dicembre 2026 Net Zero, Urso trasmette il decreto")
+
+    def test_parse_page_items_resolves_generic_cta_from_card_heading_or_slug(self):
+        html = """
+        <html><body>
+          <main>
+            <article class="card">
+              <h3>Bando STEP - Graduatoria provvisoria 315 milioni</h3>
+              <a href="/la-regione-informa/bando-step-graduatoria">Leggi di più</a>
+            </article>
+            <div class="box">
+              <a href="/bando-nuova-impresa-2026">Vai al bando</a>
+            </div>
+          </main>
+        </body></html>
+        """
+        result = monitor.parse_page_items(html, "https://www.regione.sicilia.it/")
+        self.assertEqual(
+            result["links"]["https://www.regione.sicilia.it/la-regione-informa/bando-step-graduatoria"],
+            "Bando STEP - Graduatoria provvisoria 315 milioni",
+        )
+        self.assertEqual(
+            result["links"]["https://www.regione.sicilia.it/bando-nuova-impresa-2026"],
+            "Bando nuova impresa 2026",
+        )
+
+    def test_parse_page_items_ignores_nav_fragments_and_utility_links(self):
+        html = """
+        <html><body>
+          <nav>
+            <a href="/incentivi-in-evidenza#main">Vai al contenuto principale</a>
+            <a href="/Public/Registrazione">REGISTRATI ORA</a>
+          </nav>
+          <main>
+            <a href="/incentivi-in-evidenza#footer">Vai al pie di pagina</a>
+            <a href="https://bandi.regione.veneto.it/Public/Ricerca">RICERCA AVANZATA</a>
+            <a href="https://bandi.regione.veneto.it/Public/Scadenzario">SCADENZARIO</a>
+            <a href="/incentivi-in-evidenza">RIMUOVI FILTRI</a>
+            <a href="/incentivi/voucher-digitale-2026">Voucher digitale 2026 per PMI</a>
+          </main>
+        </body></html>
+        """
+        result = monitor.parse_page_items(
+            html, "https://www.mimit.gov.it/incentivi-in-evidenza"
+        )
+        self.assertEqual(
+            list(result["links"].keys()),
+            ["https://www.mimit.gov.it/incentivi/voucher-digitale-2026"],
+        )
+
+    def test_check_sites_preserves_old_state_on_error_and_detects_new_links(self):
+        sites = [
+            {"name": "Portale OK", "url": "https://ok.example.it/"},
+            {"name": "Portale Down", "url": "https://down.example.it/"},
+        ]
+        old_state = {
+            "https://ok.example.it/": {
+                "links": {"https://ok.example.it/bando-1": "Bando 1"},
+                "hash": "oldhash1",
+            },
+            "https://down.example.it/": {
+                "links": {"https://down.example.it/bando-esistente": "Bando esistente"},
+                "hash": "oldhash2",
+            },
+        }
+
+        def fake_fetcher(url):
+            if "down" in url:
+                raise RuntimeError("Timeout")
+            return {
+                "links": {
+                    "https://ok.example.it/bando-1": "Bando 1",
+                    "https://ok.example.it/bando-2": "Bando 2",
+                },
+                "hash": "newhash1",
+            }
+
+        new_state, updates = monitor.check_sites(sites, old_state, fetcher=fake_fetcher, max_workers=2)
+
+        # Il sito in errore conserva il vecchio stato invece di sparire da state.json
+        self.assertEqual(new_state["https://down.example.it/"], old_state["https://down.example.it/"])
+        # Il sito OK rileva il nuovo link
+        self.assertEqual(len(updates), 2)
+        self.assertEqual(updates[0]["name"], "Portale OK")
+        self.assertEqual(updates[0]["new_links"], [("https://ok.example.it/bando-2", "Bando 2")])
+        self.assertEqual(updates[1]["name"], "Portale Down")
+        self.assertIn("Timeout", updates[1]["error"])
+
+
+if __name__ == "__main__":
+    unittest.main()
