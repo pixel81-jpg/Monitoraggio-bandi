@@ -21,7 +21,7 @@ Ogni nuova funzionalità, modifica o correzione di bug deve seguire il **Test-Dr
 | **Scraping e raccolta link** | `monitor.py` (`fetch_page_items`, `KEYWORDS`) | Scaricamento pagine, rimozione elementi rumorosi, estrazione e filtro dei link pertinenti, calcolo hash del testo. |
 | **Gestione stato e notifiche** | `monitor.py` (`main`, `send_email`), `state.json` | Confronto tra stato precedente e nuovo, aggiornamento di `state.json`, composizione e invio email di riepilogo. |
 | **Configurazione portali** | `sites.json` | Elenco degli enti e degli URL monitorati. |
-| **Dashboard HTML e filtri** | `index.html` | Caricamento di `sites.json` e `state.json`, classificazione lato client (`inferArea`, `inferCategory`), filtri rapidi e combinati (ricerca, area, ente, categoria), rendering delle card. |
+| **Dashboard HTML e filtri** | `index.html`, `styles.css`, `dashboard.js`, `app.js`, `tests/dashboard.test.js` | Struttura e stili della dashboard, classificazione lato client (`inferArea`, `inferCategory`), filtri rapidi e combinati, rendering delle card. Test eseguibili con `npm test` (`node --test`). |
 | **Automazione GitHub Actions** | `.github/workflows/blank.yml` | Esecuzione schedulata quotidiana di `monitor.py` e commit automatico di `state.json`. |
 
 ## 3. Regole generali
