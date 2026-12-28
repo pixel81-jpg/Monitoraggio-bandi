@@ -119,5 +119,39 @@ class TestMonitorScraping(unittest.TestCase):
         self.assertIn("Timeout", updates[1]["error"])
 
 
+class TestEmailTemplate(unittest.TestCase):
+    def test_render_email_html_renders_updates_errors_summary_and_escapes_html(self):
+        updates = [
+            {
+                "name": "Regione Siciliana <Test>",
+                "url": "https://www.regione.sicilia.it/",
+                "new_links": [
+                    ("https://www.regione.sicilia.it/bando-1", "Bando FESR & Innovazione 2026"),
+                    ("https://www.regione.sicilia.it/proroga-1", "Proroga termini domanda"),
+                ],
+            },
+            {
+                "name": "Portale Offline",
+                "url": "https://offline.example.it/",
+                "error": "Timeout <504>",
+            },
+        ]
+
+        html_out = monitor.render_email_html(
+            updates,
+            report_date="28/12/2026",
+            dashboard_url="https://pixel81-jpg.github.io/Monitoraggio-bandi/",
+        )
+
+        self.assertIn("<!DOCTYPE html>", html_out)
+        self.assertIn("28/12/2026", html_out)
+        self.assertIn("Regione Siciliana &lt;Test&gt;", html_out)
+        self.assertIn("Bando FESR &amp; Innovazione 2026", html_out)
+        self.assertIn("https://www.regione.sicilia.it/bando-1", html_out)
+        self.assertIn("Portale Offline", html_out)
+        self.assertIn("Timeout &lt;504&gt;", html_out)
+        self.assertIn("https://pixel81-jpg.github.io/Monitoraggio-bandi/", html_out)
+
+
 if __name__ == "__main__":
     unittest.main()

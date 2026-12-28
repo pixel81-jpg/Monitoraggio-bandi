@@ -1,11 +1,15 @@
+import html
 import json
 import os
 import re
 import smtplib
 import hashlib
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from pathlib import Path
+from string import Template
 from urllib.parse import parse_qsl, unquote, urlencode, urljoin, urlparse, urlunparse
 import requests
 from requests.adapters import HTTPAdapter
@@ -14,6 +18,8 @@ from bs4 import BeautifulSoup
 
 SITES_FILE = "sites.json"
 STATE_FILE = "state.json"
+EMAIL_TEMPLATE_FILE = Path(__file__).with_name("email_template.html")
+DASHBOARD_URL = os.environ.get("DASHBOARD_URL", "https://pixel81-jpg.github.io/Monitoraggio-bandi/")
 
 HEADERS = {
     "User-Agent": (
@@ -235,6 +241,71 @@ def check_sites(sites: list, old_state: dict, fetcher=fetch_page_items, max_work
     return new_state, updates
 
 
+def render_email_html(
+    updates: list,
+    report_date: str | None = None,
+    dashboard_url: str | None = None,
+) -> str:
+    date_label = report_date or datetime.now().strftime("%d/%m/%Y")
+    dash_url = dashboard_url or DASHBOARD_URL
+
+    updated_sites_count = sum(1 for u in updates if "error" not in u)
+    errors_count = sum(1 for u in updates if "error" in u)
+    total_new_links = sum(len(u.get("new_links", [])) for u in updates if "error" not in u)
+
+    sections = []
+    for u in updates:
+        safe_name = html.escape(u["name"])
+        safe_url = html.escape(u["url"], quote=True)
+        if "error" in u:
+            safe_err = html.escape(u["error"])
+            sections.append(
+                "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' "
+                "style='margin-bottom:16px;background-color:#fffbeb;border:1px solid #fde68a;border-left:4px solid #d97706;border-radius:8px;'>"
+                "<tr><td style='padding:14px 18px;'>"
+                f"<div style='font-size:15px;font-weight:700;color:#92400e;margin-bottom:4px;'>&#9888;&#65039; {safe_name}</div>"
+                f"<div style='font-size:13px;line-height:1.5;color:#78350f;'>Errore nel controllo di "
+                f"<a href='{safe_url}' target='_blank' rel='noopener noreferrer' style='color:#92400e;text-decoration:underline;'>{safe_url}</a>: "
+                f"{safe_err}</div>"
+                "</td></tr></table>"
+            )
+        else:
+            count = len(u["new_links"])
+            count_label = "1 novit&agrave;" if count == 1 else f"{count} novit&agrave;"
+            rows = "".join(
+                "<tr><td style='padding:8px 0;border-top:1px solid #f1f5f9;'>"
+                f"<a href='{html.escape(href, quote=True)}' target='_blank' rel='noopener noreferrer' "
+                "style='font-size:14px;line-height:1.45;font-weight:600;color:#0f4c81;text-decoration:none;'>"
+                f"{html.escape(title)}</a>"
+                "</td></tr>"
+                for href, title in u["new_links"]
+            )
+            sections.append(
+                "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' "
+                "style='margin-bottom:16px;background-color:#ffffff;border:1px solid #e5e7eb;border-radius:8px;'>"
+                "<tr><td style='padding:16px 18px 12px;'>"
+                "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0'><tr>"
+                f"<td style='font-size:15px;font-weight:700;color:#1f2937;'>{safe_name}</td>"
+                "<td align='right' style='white-space:nowrap;'>"
+                f"<span style='display:inline-block;background-color:#e6eff8;color:#0f4c81;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;'>{count_label}</span>"
+                "</td></tr></table>"
+                f"<div style='font-size:12px;color:#6b7280;margin:4px 0 10px;'>Fonte: "
+                f"<a href='{safe_url}' target='_blank' rel='noopener noreferrer' style='color:#6b7280;text-decoration:underline;'>{safe_url}</a></div>"
+                f"<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0'>{rows}</table>"
+                "</td></tr></table>"
+            )
+
+    template = Template(EMAIL_TEMPLATE_FILE.read_text(encoding="utf-8"))
+    return template.safe_substitute(
+        report_date=html.escape(date_label),
+        updated_sites_count=str(updated_sites_count),
+        total_new_links=str(total_new_links),
+        errors_count=str(errors_count),
+        sections="\n".join(sections),
+        dashboard_url=html.escape(dash_url, quote=True),
+    )
+
+
 def send_email(subject: str, html_body: str):
     smtp_host = os.environ["SMTP_HOST"]
     smtp_port = int(os.environ.get("SMTP_PORT", "465"))
@@ -277,29 +348,8 @@ def main():
         print("Nessuna novità rilevata oggi.")
         return
 
-    sections = []
-    for u in updates:
-        if "error" in u:
-            sections.append(
-                f"<h3>⚠️ {u['name']}</h3>"
-                f"<p>Errore nel controllo di <a href='{u['url']}'>{u['url']}</a>: {u['error']}</p>"
-            )
-        else:
-            li = "".join(
-                f"<li><a href='{href}'>{title}</a></li>"
-                for href, title in u["new_links"]
-            )
-            sections.append(
-                f"<h3>📌 {u['name']} ({len(u['new_links'])} novità)</h3>"
-                f"<p><small>Fonte: <a href='{u['url']}'>{u['url']}</a></small></p>"
-                f"<ul>{li}</ul>"
-            )
-
-    html = (
-        "<h2>Aggiornamento quotidiano Bandi & Finanziamenti</h2>"
-        + "".join(sections)
-    )
-    send_email("Aggiornamento Bandi & Finanziamenti", html)
+    email_html = render_email_html(updates)
+    send_email("Aggiornamento Bandi & Finanziamenti", email_html)
     print(f"Email inviata con {len(updates)} portali aggiornati.")
 
 
