@@ -157,16 +157,123 @@ class TestEmailTemplate(unittest.TestCase):
     def test_send_test_email_calls_sender_with_rendered_template(self):
         sent = []
 
-        def fake_sender(subject, body):
-            sent.append((subject, body))
+        def fake_sender(subject, body, text_body=None):
+            sent.append((subject, body, text_body))
 
         monitor.send_test_email(sender=fake_sender)
 
         self.assertEqual(len(sent), 1)
-        subject, body = sent[0]
+        subject, body, text_body = sent[0]
         self.assertIn("[TEST]", subject)
         self.assertIn("<!DOCTYPE html>", body)
         self.assertIn("Monitoraggio Bandi", body)
+        self.assertIn("Sintesi delle novit", body)
+        self.assertIn("Fondo perduto", body)
+        self.assertIsNotNone(text_body)
+        self.assertIn("FOCUS FONDO PERDUTO", text_body)
+
+    def test_is_fondo_perduto_identifies_grants_and_ignores_unrelated_items(self):
+        self.assertTrue(
+            monitor.is_fondo_perduto(
+                "Contributi a fondo perduto per PMI siciliane",
+                "https://www.irfis.it/contributi-pmi",
+            )
+        )
+        self.assertTrue(
+            monitor.is_fondo_perduto(
+                "Voucher Cloud & Cybersecurity",
+                "https://www.mimit.gov.it/it/incentivi/voucher-cloud",
+            )
+        )
+        self.assertTrue(
+            monitor.is_fondo_perduto(
+                "Avviso pubblico sovvenzione diretta imprese",
+                "https://example.it/avviso",
+            )
+        )
+        self.assertTrue(
+            monitor.is_fondo_perduto(
+                "Bando STEP Sicilia",
+                "https://example.it/step",
+                page_text="La misura prevede un contributo in conto capitale fino al 50% a fondo perduto.",
+            )
+        )
+        self.assertFalse(
+            monitor.is_fondo_perduto(
+                "Proroga termini presentazione domanda",
+                "https://example.it/proroga-termini",
+            )
+        )
+
+    def test_render_email_html_includes_text_summary_and_fondo_perduto_focus(self):
+        updates = [
+            {
+                "name": "IRFIS",
+                "url": "https://www.irfis.it/",
+                "new_links": [
+                    (
+                        "https://www.irfis.it/bando-fondo-perduto-pmi",
+                        "Contributi a fondo perduto per investimenti PMI",
+                    ),
+                    (
+                        "https://www.irfis.it/proroga-scadenza",
+                        "Proroga scadenza presentazione domande",
+                    ),
+                ],
+            }
+        ]
+
+        html_out = monitor.render_email_html(updates, report_date="29/12/2026")
+        self.assertIn("Sintesi delle novit", html_out)
+        self.assertIn("Focus Fondo Perduto", html_out)
+        self.assertIn("Contributi a fondo perduto per investimenti PMI", html_out)
+        self.assertIn("Fondo perduto", html_out)
+
+        text_out = monitor.render_email_text(updates, report_date="29/12/2026")
+        self.assertIn("SINTESI DELLE NOVITÀ", text_out)
+        self.assertIn("FOCUS FONDO PERDUTO", text_out)
+        self.assertIn("Contributi a fondo perduto per investimenti PMI", text_out)
+
+    def test_render_email_html_notes_when_no_fondo_perduto_measures_found(self):
+        updates = [
+            {
+                "name": "Regione Lombardia",
+                "url": "https://www.regione.lombardia.it/",
+                "new_links": [
+                    (
+                        "https://www.regione.lombardia.it/proroga-termini",
+                        "Proroga dei termini di presentazione",
+                    ),
+                ],
+            }
+        ]
+
+        html_out = monitor.render_email_html(updates, report_date="29/12/2026")
+        self.assertIn("Sintesi delle novit", html_out)
+        self.assertIn("Nessuna delle novit", html_out)
+
+    def test_enrich_updates_detects_fondo_perduto_from_detail_page_and_handles_errors(self):
+        updates = [
+            {
+                "name": "EuroInfoSicilia",
+                "url": "https://www.euroinfosicilia.it/",
+                "new_links": [
+                    ("https://www.euroinfosicilia.it/bando-innovazione", "Bando Innovazione Imprese 2026"),
+                    ("https://www.euroinfosicilia.it/errore-pagina", "Avviso Pubblico Trasporti"),
+                ],
+            }
+        ]
+
+        def fake_detail_fetcher(url):
+            if "errore" in url:
+                raise RuntimeError("Timeout")
+            return "<html><body><p>L'avviso concede un contributo a fondo perduto pari al 60% delle spese ammissibili.</p></body></html>"
+
+        enriched = monitor.enrich_updates_with_details(updates, detail_fetcher=fake_detail_fetcher)
+        fp_urls = enriched[0].get("fondo_perduto_urls", {})
+        self.assertIn("https://www.euroinfosicilia.it/bando-innovazione", fp_urls)
+        self.assertNotIn("https://www.euroinfosicilia.it/errore-pagina", fp_urls)
+        self.assertIn("fondo perduto", fp_urls["https://www.euroinfosicilia.it/bando-innovazione"].lower())
 
 
 class TestSitesConfig(unittest.TestCase):

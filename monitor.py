@@ -36,6 +36,25 @@ KEYWORDS = [
     "graduatoria", "sportello", "agevolaz", "pnrr", "fesr"
 ]
 
+FONDO_PERDUTO_KEYWORDS = (
+    "fondo perduto",
+    "fondo-perduto",
+    "conto capitale",
+    "conto impianti",
+    "conto esercizio",
+    "sovvenzion",
+    "voucher",
+    "contributo diretto",
+    "contributi diretti",
+    "contributo straordinario",
+    "contributi straordinari",
+)
+
+NON_HTML_EXTENSIONS = (
+    ".pdf", ".zip", ".rar", ".doc", ".docx",
+    ".xls", ".xlsx", ".ppt", ".pptx", ".jpg", ".jpeg", ".png",
+)
+
 GENERIC_CTAS = {
     "leggi di più", "leggi di piu", "scopri di più", "scopri di piu",
     "approfondisci", "vai al bando", "vai all'articolo", "vai all’articolo",
@@ -242,6 +261,259 @@ def check_sites(sites: list, old_state: dict, fetcher=fetch_page_items, max_work
     return new_state, updates
 
 
+def is_fondo_perduto(title: str, href: str = "", page_text: str = "") -> bool:
+    haystack = f"{title} {href} {page_text}".lower()
+    return any(keyword in haystack for keyword in FONDO_PERDUTO_KEYWORDS)
+
+
+def _extract_fondo_perduto_snippet(page_text: str, max_len: int = 180) -> str:
+    clean = re.sub(r"\s+", " ", page_text).strip()
+    if not clean:
+        return ""
+    low = clean.lower()
+    for keyword in FONDO_PERDUTO_KEYWORDS:
+        idx = low.find(keyword)
+        if idx != -1:
+            start = max(0, clean.rfind(".", 0, idx) + 1)
+            end = clean.find(".", idx + len(keyword))
+            snippet = clean[start:end + 1].strip() if end != -1 else clean[start:start + max_len].strip()
+            if len(snippet) > max_len:
+                snippet = snippet[: max_len - 1].rstrip() + "…"
+            return snippet
+    return ""
+
+
+def _fetch_detail_html(url: str, session: requests.Session | None = None) -> str:
+    client = session or build_session()
+    resp = client.get(url, timeout=10)
+    resp.raise_for_status()
+    return resp.text
+
+
+def enrich_updates_with_details(
+    updates: list,
+    detail_fetcher=None,
+    session: requests.Session | None = None,
+    max_links: int = 15,
+) -> list:
+    fetcher = detail_fetcher or (lambda u: _fetch_detail_html(u, session=session))
+    enriched = []
+    inspected = 0
+
+    for u in updates:
+        item = dict(u)
+        if "error" in item:
+            enriched.append(item)
+            continue
+
+        fp_urls = dict(item.get("fondo_perduto_urls", {}))
+        for href, title in item.get("new_links", []):
+            if is_fondo_perduto(title, href) or href in fp_urls:
+                continue
+            if inspected >= max_links:
+                continue
+            path_low = urlparse(href).path.lower()
+            if any(path_low.endswith(ext) for ext in NON_HTML_EXTENSIONS):
+                continue
+
+            inspected += 1
+            try:
+                raw_html = fetcher(href)
+                soup = BeautifulSoup(raw_html, "html.parser")
+                for tag in soup(["script", "style", "noscript", "footer", "header", "nav"]):
+                    tag.decompose()
+                page_text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))
+                if is_fondo_perduto("", "", page_text):
+                    fp_urls[href] = _extract_fondo_perduto_snippet(page_text)
+            except Exception:
+                continue
+
+        if fp_urls:
+            item["fondo_perduto_urls"] = fp_urls
+        enriched.append(item)
+
+    return enriched
+
+
+def _classify_link_category(title: str, href: str) -> str:
+    s = f"{title} {href}".lower()
+    if "faq" in s or "domande frequenti" in s:
+        return "FAQ"
+    if any(k in s for k in ("modul", "allegat", "schema", "domanda")):
+        return "Modulistica"
+    if any(k in s for k in ("prorog", "differiment", "nuova scadenza")):
+        return "Proroga"
+    if any(k in s for k in ("graduatori", "decreto", "ddg", "esit")):
+        return "Decreto / Graduatoria"
+    return "Nuovo bando"
+
+
+def summarize_updates(updates: list) -> dict:
+    updated_sites = [u for u in updates if "error" not in u]
+    error_sites = [u for u in updates if "error" in u]
+
+    total_new_links = sum(len(u.get("new_links", [])) for u in updated_sites)
+    fondo_perduto_items = []
+    category_counts = {}
+
+    for u in updated_sites:
+        fp_urls = u.get("fondo_perduto_urls", {})
+        for href, title in u.get("new_links", []):
+            cat = _classify_link_category(title, href)
+            category_counts[cat] = category_counts.get(cat, 0) + 1
+
+            if is_fondo_perduto(title, href) or href in fp_urls:
+                fondo_perduto_items.append({
+                    "site": u["name"],
+                    "href": href,
+                    "title": title,
+                    "snippet": fp_urls.get(href, ""),
+                })
+
+    parts = []
+    if total_new_links > 0:
+        novita_lbl = "1 nuova voce" if total_new_links == 1 else f"{total_new_links} nuove voci"
+        portali_lbl = "1 portale" if len(updated_sites) == 1 else f"{len(updated_sites)} portali"
+        site_list = ", ".join(u["name"] for u in updated_sites[:4])
+        if len(updated_sites) > 4:
+            site_list += f" e altri {len(updated_sites) - 4}"
+        parts.append(f"Rilevate {novita_lbl} su {portali_lbl} ({site_list}).")
+
+        plural_map = {
+            "Nuovo bando": ("nuovo bando", "nuovi bandi"),
+            "Proroga": ("proroga", "proroghe"),
+            "Decreto / Graduatoria": ("decreto / graduatoria", "decreti / graduatorie"),
+            "FAQ": ("FAQ", "FAQ"),
+            "Modulistica": ("modulistica", "documenti di modulistica"),
+        }
+        cat_parts = [
+            f"{count} {plural_map.get(cat, (cat.lower(), cat.lower()))[0 if count == 1 else 1]}"
+            for cat, count in category_counts.items()
+        ]
+        if cat_parts:
+            parts.append("Tipologie principali: " + ", ".join(cat_parts) + ".")
+    else:
+        parts.append("Nessun nuovo bando o avviso rilevato nei portali raggiungibili.")
+
+    if error_sites:
+        err_lbl = "1 portale non è stato raggiungibile" if len(error_sites) == 1 else f"{len(error_sites)} portali non sono stati raggiungibili"
+        parts.append(f"Attenzione: {err_lbl} durante il controllo odierno.")
+
+    return {
+        "updated_sites_count": len(updated_sites),
+        "errors_count": len(error_sites),
+        "total_new_links": total_new_links,
+        "fondo_perduto_items": fondo_perduto_items,
+        "category_counts": category_counts,
+        "overview_text": " ".join(parts),
+    }
+
+
+def _render_summary_html(summary: dict) -> str:
+    overview_html = html.escape(summary["overview_text"])
+    fp_items = summary["fondo_perduto_items"]
+
+    if fp_items:
+        fp_count = len(fp_items)
+        fp_header = (
+            "Individuata 1 misura con possibile contributo a fondo perduto / voucher / sovvenzione:"
+            if fp_count == 1
+            else f"Individuate {fp_count} misure con possibile contributo a fondo perduto / voucher / sovvenzione:"
+        )
+        fp_rows = []
+        for item in fp_items:
+            snippet_html = ""
+            if item["snippet"]:
+                snippet_html = (
+                    "<div style='font-size:12px;line-height:1.45;color:#065f46;margin-top:3px;'>"
+                    f"&ldquo;{html.escape(item['snippet'])}&rdquo;</div>"
+                )
+            fp_rows.append(
+                "<li style='margin:6px 0;'>"
+                f"<strong style='color:#065f46;'>{html.escape(item['site'])}</strong>: "
+                f"<a href='{html.escape(item['href'], quote=True)}' target='_blank' rel='noopener noreferrer' "
+                "style='color:#047857;font-weight:600;text-decoration:underline;'>"
+                f"{html.escape(item['title'])}</a>"
+                f"{snippet_html}"
+                "</li>"
+            )
+        fp_block = (
+            "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' "
+            "style='margin-top:12px;background-color:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #10b981;border-radius:6px;'>"
+            "<tr><td style='padding:12px 14px;'>"
+            "<div style='font-size:13px;font-weight:700;color:#065f46;margin-bottom:4px;'>"
+            "&#11088; Focus Fondo Perduto</div>"
+            f"<div style='font-size:13px;line-height:1.45;color:#064e3b;'>{fp_header}</div>"
+            f"<ul style='margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.45;color:#064e3b;'>{''.join(fp_rows)}</ul>"
+            "</td></tr></table>"
+        )
+    elif summary["total_new_links"] > 0:
+        fp_block = (
+            "<div style='margin-top:10px;padding:10px 12px;background-color:#f8fafc;border:1px solid #e5e7eb;"
+            "border-radius:6px;font-size:12px;line-height:1.45;color:#4b5563;'>"
+            "<strong>Focus Fondo Perduto:</strong> Nessuna delle novit&agrave; odierne menziona esplicitamente "
+            "contributi a fondo perduto, voucher o sovvenzioni."
+            "</div>"
+        )
+    else:
+        fp_block = ""
+
+    return (
+        "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' "
+        "style='background-color:#f8fafc;border:1px solid #dbeafe;border-left:4px solid #0f4c81;border-radius:8px;'>"
+        "<tr><td style='padding:14px 18px;'>"
+        "<div style='font-size:14px;font-weight:700;color:#0f4c81;margin-bottom:6px;'>Sintesi delle novit&agrave;</div>"
+        f"<div style='font-size:13px;line-height:1.55;color:#374151;'>{overview_html}</div>"
+        f"{fp_block}"
+        "</td></tr></table>"
+    )
+
+
+def render_email_text(
+    updates: list,
+    report_date: str | None = None,
+    dashboard_url: str | None = None,
+) -> str:
+    date_label = report_date or datetime.now().strftime("%d/%m/%Y")
+    dash_url = dashboard_url or DASHBOARD_URL
+    summary = summarize_updates(updates)
+
+    lines = [
+        f"MONITORAGGIO BANDI & FINANZIAMENTI - {date_label}",
+        "",
+        "SINTESI DELLE NOVITÀ",
+        summary["overview_text"],
+        "",
+    ]
+
+    fp_items = summary["fondo_perduto_items"]
+    if fp_items:
+        lines.append("FOCUS FONDO PERDUTO")
+        for item in fp_items:
+            lines.append(f"- [{item['site']}] {item['title']} ({item['href']})")
+            if item["snippet"]:
+                lines.append(f"  Estratto: {item['snippet']}")
+        lines.append("")
+    elif summary["total_new_links"] > 0:
+        lines.append("FOCUS FONDO PERDUTO")
+        lines.append("Nessuna delle novità odierne menziona esplicitamente contributi a fondo perduto, voucher o sovvenzioni.")
+        lines.append("")
+
+    lines.append("DETTAGLIO PER PORTALE")
+    for u in updates:
+        if "error" in u:
+            lines.append(f"* [ERRORE] {u['name']} ({u['url']}): {u['error']}")
+        else:
+            fp_urls = u.get("fondo_perduto_urls", {})
+            lines.append(f"* {u['name']} ({u['url']})")
+            for href, title in u["new_links"]:
+                tag = " [FONDO PERDUTO]" if (is_fondo_perduto(title, href) or href in fp_urls) else ""
+                lines.append(f"  - {title}{tag}: {href}")
+
+    lines.extend(["", f"Dashboard completa: {dash_url}"])
+    return "\n".join(lines)
+
+
 def render_email_html(
     updates: list,
     report_date: str | None = None,
@@ -250,9 +522,11 @@ def render_email_html(
     date_label = report_date or datetime.now().strftime("%d/%m/%Y")
     dash_url = dashboard_url or DASHBOARD_URL
 
-    updated_sites_count = sum(1 for u in updates if "error" not in u)
-    errors_count = sum(1 for u in updates if "error" in u)
-    total_new_links = sum(len(u.get("new_links", [])) for u in updates if "error" not in u)
+    summary = summarize_updates(updates)
+    updated_sites_count = summary["updated_sites_count"]
+    errors_count = summary["errors_count"]
+    total_new_links = summary["total_new_links"]
+    summary_section = _render_summary_html(summary)
 
     sections = []
     for u in updates:
@@ -273,14 +547,24 @@ def render_email_html(
         else:
             count = len(u["new_links"])
             count_label = "1 novit&agrave;" if count == 1 else f"{count} novit&agrave;"
-            rows = "".join(
-                "<tr><td style='padding:8px 0;border-top:1px solid #f1f5f9;'>"
-                f"<a href='{html.escape(href, quote=True)}' target='_blank' rel='noopener noreferrer' "
-                "style='font-size:14px;line-height:1.45;font-weight:600;color:#0f4c81;text-decoration:none;'>"
-                f"{html.escape(title)}</a>"
-                "</td></tr>"
-                for href, title in u["new_links"]
-            )
+            fp_urls = u.get("fondo_perduto_urls", {})
+            rows_list = []
+            for href, title in u["new_links"]:
+                badge = ""
+                if is_fondo_perduto(title, href) or href in fp_urls:
+                    badge = (
+                        " <span style='display:inline-block;background-color:#d1fae5;color:#065f46;"
+                        "font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;vertical-align:middle;'>"
+                        "Fondo perduto</span>"
+                    )
+                rows_list.append(
+                    "<tr><td style='padding:8px 0;border-top:1px solid #f1f5f9;'>"
+                    f"<a href='{html.escape(href, quote=True)}' target='_blank' rel='noopener noreferrer' "
+                    "style='font-size:14px;line-height:1.45;font-weight:600;color:#0f4c81;text-decoration:none;'>"
+                    f"{html.escape(title)}</a>{badge}"
+                    "</td></tr>"
+                )
+            rows = "".join(rows_list)
             sections.append(
                 "<table role='presentation' width='100%' cellspacing='0' cellpadding='0' border='0' "
                 "style='margin-bottom:16px;background-color:#ffffff;border:1px solid #e5e7eb;border-radius:8px;'>"
@@ -302,12 +586,13 @@ def render_email_html(
         updated_sites_count=str(updated_sites_count),
         total_new_links=str(total_new_links),
         errors_count=str(errors_count),
+        summary_section=summary_section,
         sections="\n".join(sections),
         dashboard_url=html.escape(dash_url, quote=True),
     )
 
 
-def send_email(subject: str, html_body: str):
+def send_email(subject: str, html_body: str, text_body: str | None = None):
     smtp_host = os.environ["SMTP_HOST"]
     smtp_port = int(os.environ.get("SMTP_PORT", "465"))
     smtp_user = os.environ["SMTP_USER"]
@@ -318,7 +603,9 @@ def send_email(subject: str, html_body: str):
     msg["Subject"] = subject
     msg["From"] = smtp_user
     msg["To"] = mail_to
-    msg.attach(MIMEText(html_body, "html"))
+    if text_body:
+        msg.attach(MIMEText(text_body, "plain", "utf-8"))
+    msg.attach(MIMEText(html_body, "html", "utf-8"))
 
     with smtplib.SMTP_SSL(smtp_host, smtp_port) as server:
         server.login(smtp_user, smtp_pass)
@@ -327,6 +614,21 @@ def send_email(subject: str, html_body: str):
 
 def send_test_email(sender=send_email):
     sample_updates = [
+        {
+            "name": "IRFIS",
+            "url": "https://www.irfis.it/",
+            "new_links": [
+                (
+                    "https://www.irfis.it/finanziamenti-agevolati-e-contributi-a-fondo-perduto-per-la-realizzazione-di-investimenti/",
+                    "Finanziamenti agevolati e contributi a fondo perduto per investimenti PMI",
+                ),
+            ],
+            "fondo_perduto_urls": {
+                "https://www.irfis.it/finanziamenti-agevolati-e-contributi-a-fondo-perduto-per-la-realizzazione-di-investimenti/": (
+                    "La misura prevede un contributo a fondo perduto fino al 50% delle spese ammissibili."
+                ),
+            },
+        },
         {
             "name": "Regione Siciliana - La Regione Informa",
             "url": "https://www.regione.sicilia.it/la-regione-informa",
@@ -353,12 +655,13 @@ def send_test_email(sender=send_email):
         },
         {
             "name": "Portale di esempio (avviso errore)",
-            "url": "https://www.irfis.it/",
+            "url": "https://www.euroinfosicilia.it/",
             "error": "Esempio di segnalazione errore temporaneo (ReadTimeout)",
         },
     ]
     email_html = render_email_html(sample_updates)
-    sender("[TEST] Aggiornamento Bandi & Finanziamenti", email_html)
+    email_text = render_email_text(sample_updates)
+    sender("[TEST] Aggiornamento Bandi & Finanziamenti", email_html, text_body=email_text)
     print("Email di test inviata con successo.")
 
 
@@ -391,8 +694,10 @@ def main(argv=None):
         print("Nessuna novità rilevata oggi.")
         return
 
+    updates = enrich_updates_with_details(updates, session=session)
     email_html = render_email_html(updates)
-    send_email("Aggiornamento Bandi & Finanziamenti", email_html)
+    email_text = render_email_text(updates)
+    send_email("Aggiornamento Bandi & Finanziamenti", email_html, text_body=email_text)
     print(f"Email inviata con {len(updates)} portali aggiornati.")
 
 
