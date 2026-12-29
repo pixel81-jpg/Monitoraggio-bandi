@@ -1,62 +1,43 @@
 {
   "https://www.regione.sicilia.it/": {
     "links": {
-      "https://www.regione.sicilia.it/index%2Ephp/istituzioni/servizi-informativi/bandi?f%5B0%5D=expired%3A0": "Bandi e avvisi pubblici",
       "https://www.regione.sicilia.it/la-regione-informa/lavoro-piu-incentivi-alle-imprese-assumere-schifani-occupazione-stabile-qualificata": "Lavoro, più incentivi alle imprese per assumere. Schifani: «Occupazione stabile e qualificata»",
-      "https://www.regione.sicilia.it/la-regione-informa/bando-step-pubblicata-graduatoria-provvisoria-disponibili-315-milioni": "Leggi di più",
-      "https://dati.regione.sicilia.it/il-dati-sui-progetti-del-pnrr-della-regione-siciliana/": "Approfondisci",
-      "https://www.regione.sicilia.it/la-regione-informa/avviso-pubblico-contributi-straordinari-danni-causati-ciclone-harry": "Leggi di più"
+      "https://www.regione.sicilia.it/la-regione-informa/bando-step-pubblicata-graduatoria-provvisoria-disponibili-315-milioni": "Bando step pubblicata graduatoria provvisoria disponibili 315 milioni",
+      "https://dati.regione.sicilia.it/il-dati-sui-progetti-del-pnrr-della-regione-siciliana/": "I dati sui progetti del PNRR della Regione Siciliana",
+      "https://www.regione.sicilia.it/la-regione-informa/avviso-pubblico-contributi-straordinari-danni-causati-ciclone-harry": "Avviso pubblico contributi straordinari danni causati ciclone harry"
     },
-    "hash": "513c33db43668e57c3ec635a551638c71b555d1f550133eee700163f17869829"
+    "hash": "bebb0e9c5010db23a9534a0208607c144cada22b83a5ba32d4ecd5478ac3cfeb"
   },
   "https://www.regione.sicilia.it/la-regione-informa": {
     "links": {
-      "https://www.regione.sicilia.it/istituzioni/servizi-informativi/bandi?f%5B0%5D=expired%3A0": "Bandi e avvisi pubblici",
-      "https://www.regione.sicilia.it/la-regione-informa/avvisi-pubblici-vendita-bene-immobile-alloggio-proprieta-regionale-siti-nei-comuni-paterno-messina": "Leggi di più",
-      "https://www.regione.sicilia.it/la-regione-informa/avviso-convocazione-esami-patente-nautica-13012027-presso-molo-trapezoidale-porto-palermo": "Leggi di più",
-      "https://www.regione.sicilia.it/la-regione-informa/annullamento-dds-n-5262-01122026-contestuale-contributo-annuo-alle-universita-studi-catania-messina-palermo-borse-studio-scuole-specializzazione-area-sanitaria-non-medica": "Leggi di più"
+      "https://www.regione.sicilia.it/la-regione-informa/avvisi-pubblici-vendita-bene-immobile-alloggio-proprieta-regionale-siti-nei-comuni-paterno-messina": "Avvisi pubblici vendita bene immobile alloggio proprieta regionale siti nei comuni paterno messina",
+      "https://www.regione.sicilia.it/la-regione-informa/avviso-convocazione-esami-patente-nautica-13012027-presso-molo-trapezoidale-porto-palermo": "Avviso convocazione esami patente nautica 13012027 presso molo trapezoidale porto palermo"
     },
-    "hash": "2d7524552c46a077e7585f042efb5f4f1657fb31b0d997e66589199a4831cb3b"
+    "hash": "897778b9f0d2ddd03ceb846e0b21aca5f24b2cd4e436658f8792a8b82e914c11"
   },
   "https://www.regione.sicilia.it/istituzioni/regione/strutture-regionali/assessorato-attivita-produttive/dipartimento-attivita-produttive": {
-    "links": {
-      "https://www.regione.sicilia.it/index%2Ephp/istituzioni/servizi-informativi/bandi?f%5B0%5D=expired%3A0": "Bandi e avvisi pubblici"
-    },
-    "hash": "74fcb570b2d65267c0f657db5caa40ba46a86f1d3f3f9b163b4b10ea16d48f2f"
+    "links": {},
+    "hash": "47e5314d1f03088971ab5f001080a27a6d4af69a5e79898da87748046ae99071"
   },
   "https://www.mimit.gov.it/it/": {
     "links": {
-      "https://www.mimit.gov.it/it/incentivi/bonus-colonnine-domestiche": "Scopri di più",
-      "https://www.mimit.gov.it/it/incentivi/agevolazioni-per-gli-investimenti-delle-pmi-in-beni-strumentali-nuova-sabatini": "Scopri di più",
-      "https://www.mimit.gov.it/it/incentivi/nuovo-piano-transizione-5-0-iperammortamento": "Scopri di più",
-      "https://www.mimit.gov.it/it/incentivi/sostegno-alla-domanda-di-servizi-di-cloud-computing-e-cyber-security": "Scopri di più",
-      "https://www.mimit.gov.it/it/notizie-stampa/net-zero-urso-trasmette-alle-regioni-il-decreto-sui-distretti-di-accelerazione-industriale": "24 Dicembre 2026Net Zero, Urso trasmette alle Regioni il decreto sui Distretti di accelerazione industrialeLa misura sarà inoltre tra i temi al centro del Tavolo Automotive del pro",
-      "https://www.mimit.gov.it/index.php/it/incentivi-mise": "Scopri di più",
+      "https://www.mimit.gov.it/it/incentivi/bonus-colonnine-domestiche": "Bonus per le colonnine domestiche",
+      "https://www.mimit.gov.it/it/incentivi/agevolazioni-per-gli-investimenti-delle-pmi-in-beni-strumentali-nuova-sabatini": "Accesso al credito per investimenti",
+      "https://www.mimit.gov.it/it/incentivi/nuovo-piano-transizione-5-0-iperammortamento": "Iperammortamento - Nuovo Piano Transizione 5.0",
+      "https://www.mimit.gov.it/it/incentivi/sostegno-alla-domanda-di-servizi-di-cloud-computing-e-cyber-security": "Voucher Cloud & Cybersecurity",
+      "https://www.mimit.gov.it/it/notizie-stampa/net-zero-urso-trasmette-alle-regioni-il-decreto-sui-distretti-di-accelerazione-industriale": "24 Dicembre 2026 Net Zero, Urso trasmette alle Regioni il decreto sui Distretti di accelerazione industriale La misura sarà inoltre tra i temi al centro del Tavolo Automotive del p",
       "https://www.mimit.gov.it/index.php/it/pnrr": "Scopri di più",
-      "https://www.mimit.gov.it/it/impresa": "ImpresaPMI, industria, startup, incentivi, cooperative, camere di commercioScopri di più",
-      "https://www.mimit.gov.it/it/incentivi/automotive-accordi-per-linnovazione-nella-filiera": "AutomotiveAccordi per l’innovazioneLeggi di più",
-      "https://www.mise.gov.it/index.php/it/incentivi/agevolazioni-per-gli-investimenti-delle-pmi-in-beni-strumentali-nuova-sabatini": "Beni strumentaliAccesso al creditoLeggi di più",
-      "https://www.fondidigaranzia.it/": "Fondo di GaranziaAccesso ai finanziamentiLeggi di più",
-      "https://www.incentivitalia.gov.it/": "Incentivitalia.gov.itTrova gli incentivi su misuraLeggi di più",
-      "https://ecobonus.mise.gov.it/": "EcobonusL'incentivo per la mobilità sostenibileLeggi di più"
+      "https://www.mimit.gov.it/it/impresa": "Impresa PMI, industria, startup, incentivi, cooperative, camere di commercio Scopri di più",
+      "https://www.mimit.gov.it/it/incentivi/automotive-accordi-per-linnovazione-nella-filiera": "Automotive Accordi per l’innovazione Leggi di più",
+      "https://www.mise.gov.it/index.php/it/incentivi/agevolazioni-per-gli-investimenti-delle-pmi-in-beni-strumentali-nuova-sabatini": "Beni strumentali Accesso al credito Leggi di più",
+      "https://www.fondidigaranzia.it/": "Fondo di Garanzia Accesso ai finanziamenti Leggi di più",
+      "https://www.incentivitalia.gov.it/": "Incentivitalia.gov.it Trova gli incentivi su misura Leggi di più",
+      "https://ecobonus.mise.gov.it/": "Ecobonus L'incentivo per la mobilità sostenibile Leggi di più"
     },
-    "hash": "fbf7b782c3c87c80decf34a09a53ecf3dd07533b5502716d536bdb4bf3e21592"
+    "hash": "52e62136aff7afcb8845efaf2d8aca9b9c7e1f62a2e1b6c72c2e7fc303f1cab3"
   },
   "https://www.mimit.gov.it/index.php/it/incentivi-mise/incentivi-in-evidenza": {
     "links": {
-      "https://www.mimit.gov.it/index.php/it/incentivi-mise/incentivi-in-evidenza#main": "Vai al contenuto principale",
-      "https://www.mimit.gov.it/index.php/it/incentivi-mise/incentivi-in-evidenza#main-menu": "Vai al menu principale",
-      "https://www.mimit.gov.it/index.php/it/incentivi-mise/incentivi-in-evidenza#sidebar-ipamise-left": "Vai al menu di sezione",
-      "https://www.mimit.gov.it/index.php/it/incentivi-mise/incentivi-in-evidenza#footer": "Vai al pie di pagina",
-      "https://www.mimit.gov.it/it/incentivi-mise": "Incentivi Ministero",
-      "https://www.mimit.gov.it/it/incentivi-mise/ricerca-e-innovazione": "Ricerca e innovazione",
-      "https://www.mimit.gov.it/it/incentivi-mise/creazione-e-sviluppo-impresa": "Creazione e sviluppo impresa",
-      "https://www.mimit.gov.it/it/incentivi-mise/accesso-al-credito-e-incentivi-fiscali": "Accesso al credito e incentivi fiscali",
-      "https://www.mimit.gov.it/it/incentivi-mise/sostegno-investimenti": "Sostegno investimenti",
-      "https://www.mimit.gov.it/it/incentivi-mise/altre-misure": "Altre misure",
-      "https://www.mimit.gov.it/it/incentivi-mise/strumenti-e-programmi": "Strumenti e programmi",
-      "https://www.mimit.gov.it/it/truffe/truffe-incentivi": "Attenzione alle truffe",
-      "https://www.mimit.gov.it/it/incentivi": "Tutti gli incentivi",
       "https://www.mimit.gov.it/index.php/it/incentivi-mise": "pagina di orientamento",
       "https://www.mimit.gov.it/it/incentivi/agevolazioni-per-gli-investimenti-delle-pmi-in-beni-strumentali-nuova-sabatini": "Beni strumentali - Nuova Sabatini",
       "https://www.mimit.gov.it/it/incentivi/pmi-operanti-nella-filiera-della-moda": "PMI operanti nella filiera della moda",
@@ -82,115 +63,98 @@
       "https://www.mimit.gov.it/it/incentivi/credito-d-imposta-per-le-spese-di-consulenza-relative-alla-quotazione-delle-pmi": "Credito d’imposta per la quotazione delle PMI",
       "https://www.mimit.gov.it/it/incentivi/misure-per-la-crescita-dimensionale-e-per-il-rafforzamento-patrimoniale-dei-confidi": "Crescita e rafforzamento confidi",
       "https://www.mimit.gov.it/it/incentivi/contratti-di-sviluppo-nuovo-sportello-net-zero-e-rinnovabili-e-batterie": "Contratti di sviluppo – Nuovo sportello Net Zero e Rinnovabili e Batterie",
-      "https://www.mimit.gov.it/it/incentivi-mise/incentivi-in-evidenza?start=25": "Vai alla pagina fine",
-      "https://www.mimit.gov.it/index.php/it/incentivi-aggiornamenti": "Novità e aggiornamenti",
-      "https://www.mimit.gov.it/index.php/it/incentivi-mise/incentivi-in-evidenza": "Torna a inizio pagina"
+      "https://www.mimit.gov.it/index.php/it/incentivi-aggiornamenti": "Novità e aggiornamenti"
     },
-    "hash": "8af3b98173434d7b79dde5ea40ecd3f79b6efa8e09ac5636f3868269a7793f7c"
+    "hash": "c8cf385e4c1196b0003d9574e8ac9f77e51fa558c4674f3443dd6ad670df9062"
   },
   "https://www.irfis.it/": {
     "links": {
-      "https://www.irfis.it/avviso-pubblico-task-force-pubblicato-elenco-dei-partecipanti": "Short List Task Force",
       "https://www.irfis.it/finanziamenti-agevolati-e-contributi-a-fondo-perduto-per-la-realizzazione-di-investimenti-in-favore-degli-studi-professionali-danneggiati-dalla-frana-nel-comune-di-niscemi/": "Finanziamenti agevolati e contributi a fondo perduto per la realizzazione di investimenti in favore degli studi professionali danneggiati dalla frana nel comune di Niscemi",
       "https://www.irfis.it/aggiornamento-avviso-contributi-per-labbattimento-degli-interessi-sui-prestiti-al-consumo-annualita-2026/": "Aggiornamento Avviso “Contributi per l’abbattimento degli interessi sui prestiti al consumo Annualità 2026”",
       "https://www.irfis.it/avviso-pubblico-misura-per-la-transizione-tecnologica-dei-processi-produttivi-delle-imprese-siciliane-attraverso-ladozione-dellintelligenza-artificiale/": "Avviso Pubblico – Misura per la transizione tecnologica dei processi produttivi delle imprese siciliane attraverso l’adozione dell’intelligenza artificiale",
       "https://www.irfis.it/webinar-bando-editoria/": "Webinar bando Editoria",
       "https://www.irfis.it/pubblicazione-bando-di-gara-sistema-informativo/": "Pubblicazione Bando di Gara Sistema Informativo",
-      "https://www.irfis.it/finanziamenti-agenzie-distribuzione-e-servizi-stampa/": "AGENZIE DI DISTRIBUZIONE E SERVIZI DI STAMPADOTAZIONE FINANZIARIA 5 milioni",
-      "https://www.irfis.it/contributi-mutui-imprese/": "CONTRIBUTI MUTUI IMPRESEDOTAZIONE FINANZIARIA 45 milioni",
+      "https://www.irfis.it/finanziamenti-agenzie-distribuzione-e-servizi-stampa/": "AGENZIE DI DISTRIBUZIONE E SERVIZI DI STAMPA DOTAZIONE FINANZIARIA 5 milioni",
+      "https://www.irfis.it/contributi-mutui-imprese/": "CONTRIBUTI MUTUI IMPRESE DOTAZIONE FINANZIARIA 45 milioni",
       "https://www.irfis.it/contributi-straordinari-per-danni-causati-dagli-incendi-2025/": "CONTRIBUTI INCENDI",
-      "https://www.irfis.it/contributi-mutui-tasso-variabile-acquisto-prima-casa/": "CARO MUTUI FAMIGLIEDOTAZIONE FINANZIARIA 50 milioni",
-      "https://www.irfis.it/finanziamenti-in-favore-delle-edicole/": "EDICOLEDOTAZIONE FINANZIARIA 5 milioni",
+      "https://www.irfis.it/contributi-mutui-tasso-variabile-acquisto-prima-casa/": "CARO MUTUI FAMIGLIE DOTAZIONE FINANZIARIA 50 milioni",
+      "https://www.irfis.it/finanziamenti-in-favore-delle-edicole/": "EDICOLE DOTAZIONE FINANZIARIA 5 milioni",
       "https://www.irfis.it/category/articoli-misure-aperte/": "AVVISI APERTI",
       "https://www.irfis.it/category/articoli-misure-chiuse/": "AVVISI CHIUSI"
     },
-    "hash": "83a048f487fb39b9fee2e8586b48f54421a875fb02c835abfffcb13e21ce5ddf"
+    "hash": "d0e54d02402a0368f9882fc8ad2835a2f1cba11eb444e9021c668ce99465a55b"
   },
   "https://www.invitalia.it/per-le-imprese/incentivi-e-strumenti": {
     "links": {
-      "https://www.invitalia.it/per-le-imprese/incentivi-e-strumenti#content": "Salta al contenuto principale",
-      "http://www.invitalia.it/per-le-imprese/incentivi-e-strumenti": "RIMUOVI FILTRI",
-      "https://www.invitalia.it/incentivi-e-strumenti/piano-casa": "Leggi tuttosu Piano Casa",
+      "https://www.invitalia.it/incentivi-e-strumenti/piano-casa": "Leggi tutto su Piano Casa",
       "https://www.invitalia.it/incentivi-e-strumenti/voucher-cloud-e-cybersecurity": "Voucher cloud e cybersecurity",
       "https://www.invitalia.it/incentivi-e-strumenti/bonus-colonnine-domestiche": "Bonus colonnine domestiche",
       "https://www.invitalia.it/incentivi-e-strumenti/fondo-di-partecipazione-mur": "Fondo di partecipazione MUR",
       "https://www.invitalia.it/incentivi-e-strumenti/credito-dimposta-incubatori-e-acceleratori-certificati": "Credito d’imposta per incubatori e acceleratori certificati",
       "https://www.invitalia.it/incentivi-e-strumenti/cultura-cresce": "Cultura Cresce",
       "https://www.invitalia.it/incentivi-e-strumenti/imprenditoria-femminile": "Imprenditoria femminile",
-      "https://www.invitalia.it/incentivi-e-strumenti/legge-181": "Leggi tuttosu Legge 181",
+      "https://www.invitalia.it/incentivi-e-strumenti/legge-181": "Leggi tutto su Legge 181",
       "https://www.invitalia.it/incentivi-e-strumenti/smartstart-italia": "Smart&Start Italia",
       "https://www.invitalia.it/incentivi-e-strumenti/beni-strumentali-nuova-sabatini": "Beni strumentali - Nuova Sabatini",
       "https://www.invitalia.it/incentivi-e-strumenti/agevolazioni-le-imprese-confiscate-o-sequestrate-alla-criminalita": "Agevolazioni per le imprese confiscate o sequestrate alla criminalità",
       "https://www.invitalia.it/incentivi-e-strumenti/economia-circolare": "Economia circolare",
-      "https://www.invitalia.it/per-le-imprese/incentivi-e-strumenti": "Pagina precedente",
-      "https://www.invitalia.it/per-le-imprese/incentivi-e-strumenti?page=0": "Pagina correntePagina1",
-      "https://www.invitalia.it/per-le-imprese/incentivi-e-strumenti?page=9": "Ultima pagina10",
-      "https://www.invitalia.it/per-le-imprese/incentivi-e-strumenti?page=1": "Pagina successiva",
       "https://www.invitalia.it/incentivi-e-strumenti/resto-al-sud-20": "Resto al Sud 2.0",
       "https://www.invitalia.it/incentivi-e-strumenti/ON-nuove-imprese-tasso-zero": "ON - Oltre Nuove imprese a tasso zero",
       "https://www.invitalia.it/incentivi-e-strumenti/autoimpiego-centro-nord": "Autoimpiego Centro-Nord",
       "https://www.invitalia.it/incentivi-e-strumenti/contratto-di-sviluppo": "Contratto di sviluppo"
     },
-    "hash": "4d49f4a0eaedb63f283d446d7ee15c2f9506b6b8552fdcd08eb4cb4c486e230d"
+    "hash": "ede6585a60f03ac74bd854804bd242e24e2713f211fa6c3f7eefc0c834103e01"
   },
   "https://ctrgsr.camcom.gov.it/": {
     "links": {
       "https://ctrgsr.camcom.gov.it/it/blog/pesca-e-acquacoltura-due-percorsi-gratuiti-di-assistenza-tecnico-specialistica-con": "Pubblicati due avvisi PN FEAMPA 2021-2027 per percorsi online gratuiti dedicati a aggregazione di filiera, ittiturismo e pescaturismo.",
-      "https://ctrgsr.camcom.gov.it/it/blog/avviso-pubblico-anas-spa-invito-agli-operatori-economici-liscrizione-al-portale-acquisti": "Avviso pubblico ANAS S.p.A.: invito agli operatori economici per l'iscrizione al Portale Acquisti (Noleggio autoveicoli)",
-      "https://ctrgsr.camcom.gov.it/it/blog/attenzione-ai-tentativi-di-phishing-e-truffe-online": "Leggi Avviso →"
+      "https://ctrgsr.camcom.gov.it/it/blog/avviso-pubblico-anas-spa-invito-agli-operatori-economici-liscrizione-al-portale-acquisti": "Avviso pubblico ANAS S.p.A.: invito agli operatori economici per l'iscrizione al Portale Acquisti (Noleggio autoveicoli)"
     },
-    "hash": "f5b04efa09d7d165c5da75f5aff61a2157b80fa2a507eb805f054957add87204"
+    "hash": "f0282e3f6aa79707c7abd98c1a25d0b7cf2f9a3f1c3386ff964d2f96010ada9f"
   },
   "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/": {
     "links": {
       "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/": "BANDI CONTRIBUTIVI E BANDI DI GARA",
-      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=188": "BANDO FIERE INTERNAZIONALI - ANNO 2026 (26FI)Termini presentazione domanda dal 02/12/2026 al 10/12/2026Delibera n. del 19/11/2026",
-      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=187": "BANDO CULTURA FINANZIARIA - ANNO 2026 (26CF)PUBBLICATA LA GRADUATORIA DI AMMISSIONETermini presentazione domanda dal 19/11/2026 al 26/11/2026Delibera n. del 08/10/2026",
-      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=180": "Progetto CULTURA D'IMPRESA 2026 - agevolazioni per partecipazione al Master CUOATermini presentazione domanda dal 10/04/2026 al 06/11/2026Delibera n. Det. dir 2 n. 48 del 09/04/202",
-      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=186": "BANDO UNICO ANNUALE 2026 - CULTURA (26BUA_C)Pubblicato l'elenco delle iniziative con i punteggi per i criteri oggettivi (vedi Allegati).La Determinazione della Dirigente Area 2 n. ",
-      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=185": "Bando per concessione CONTRIBUTI A SUPPORTO DELLA FILIERA TURISTICA - ANNO 2026 (26FT)PUBBLICATA LA GRADUATORIA DI AMMISSIONETermini presentazione domanda dal 01/10/2026 al 07/10/2",
+      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=188": "BANDO FIERE INTERNAZIONALI - ANNO 2026 (26FI) Termini presentazione domanda dal 02/12/2026 al 10/12/2026 Delibera n. del 19/11/2026",
+      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=187": "BANDO CULTURA FINANZIARIA - ANNO 2026 (26CF) PUBBLICATA LA GRADUATORIA DI AMMISSIONE Termini presentazione domanda dal 19/11/2026 al 26/11/2026 Delibera n. del 08/10/2026",
+      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=180": "Progetto CULTURA D'IMPRESA 2026 - agevolazioni per partecipazione al Master CUOA Termini presentazione domanda dal 10/04/2026 al 06/11/2026 Delibera n. Det. dir 2 n. 48 del 09/04/2",
+      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=186": "BANDO UNICO ANNUALE 2026 - CULTURA (26BUA_C) Pubblicato l'elenco delle iniziative con i punteggi per i criteri oggettivi (vedi Allegati). La Determinazione della Dirigente Area 2 n",
+      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=185": "Bando per concessione CONTRIBUTI A SUPPORTO DELLA FILIERA TURISTICA - ANNO 2026 (26FT) PUBBLICATA LA GRADUATORIA DI AMMISSIONE Termini presentazione domanda dal 01/10/2026 al 07/10",
       "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=184": "BANDO DI ASSEGNAZIONE DI BORSE DI STUDIO PER INCENTIVARE L'ISCRIZIONE DI PERSONE AI CORSI DI QUALIFICAZIONE PROFESSIONALE DELLA FILIERA TURISTICA E DELLA RICETTIVITA' ORGANIZZATI N",
-      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=183": "BANDO INTERNAZIONALIZZAZIONE - ANNO 2026 (26IN)PUBBLICATA LA MODULISTICA DI RENDICONTAZIONE E LA GRADUATORIA DI AMMISSIONE DEFINITIVATermini presentazione domanda dal 02/07/2026 al",
-      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=178": "BANDO UNICO ANNUALE 2026 (26BUA)Pubblicate le graduatorie di ammissione (vedi Allegati).Le Determinazioni della Dirigente Area 2 n. 86, 87, 88, 89 e 90 del 31 luglio 2026 di approv",
-      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=177": "BANDO FIERE INTERNAZIONALI - ANNO 2025 (25FI)Pubblicata la modulistica di rendicontazione (vedi Allegati in fondo alla pagina)LA RENDICONTAZIONE VA INVIATA DOPO L'EFFETTIVA PARTECI",
-      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=176": "BANDO UNICO ANNUALE 2025 - CULTURA E TURISMO (25BUA_CT)Pubblicate le graduatorie di ammissione e la modulistica di rendicontazione (vedi Allegati).La Determinazione della Dirigente",
-      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=166": "BANDO UNICO ANNUALE 2025 (25BUA)Pubblicata la modulistica di rendicontazionePubblicate le graduatorie di ammissione (vedi Allegati).Determinazioni del Dirigente Area 2 n. 71, 72, 7",
+      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=183": "BANDO INTERNAZIONALIZZAZIONE - ANNO 2026 (26IN) PUBBLICATA LA MODULISTICA DI RENDICONTAZIONE E LA GRADUATORIA DI AMMISSIONE DEFINITIVA Termini presentazione domanda dal 02/07/2026 ",
+      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=178": "BANDO UNICO ANNUALE 2026 (26BUA) Pubblicate le graduatorie di ammissione (vedi Allegati). Le Determinazioni della Dirigente Area 2 n. 86, 87, 88, 89 e 90 del 31 luglio 2026 di appr",
+      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=177": "BANDO FIERE INTERNAZIONALI - ANNO 2025 (25FI) Pubblicata la modulistica di rendicontazione (vedi Allegati in fondo alla pagina) LA RENDICONTAZIONE VA INVIATA DOPO L'EFFETTIVA PARTE",
+      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=176": "BANDO UNICO ANNUALE 2025 - CULTURA E TURISMO (25BUA_CT) Pubblicate le graduatorie di ammissione e la modulistica di rendicontazione (vedi Allegati). La Determinazione della Dirigen",
+      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=166": "BANDO UNICO ANNUALE 2025 (25BUA) Pubblicata la modulistica di rendicontazione Pubblicate le graduatorie di ammissione (vedi Allegati). Determinazioni del Dirigente Area 2 n. 71, 72",
       "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi-1": "ARCHIVIO BANDI anni precedenti (con procedimento concluso)"
     },
-    "hash": "1b07356aab836c2aa9564229afc6a71c34d25ae735896db72b23be2d827a317c"
+    "hash": "38f9ef5cafd78ff02f49946eb8f8f8e892d1b176fd62a4253d6aaed4a529a9a6"
   },
   "https://bandi.regione.veneto.it/Public/Elenco?Tipo=1": {
-    "links": {
-      "https://bandi.regione.veneto.it/Public/Registrazione": "REGISTRATI ORA",
-      "https://bandi.regione.veneto.it/Public/Scadenzario": "SCADENZARIOS",
-      "https://bandi.regione.veneto.it/Public/Ricerca": "RICERCA AVANZATA"
-    },
+    "links": {},
     "hash": "fc74fd74c5486bdca70cdffb8b8c315c6fce23fa14c3d6785d859a63d080f12b"
   },
   "https://www.milomb.camcom.it/interventi-e-progetti-per-il-sistema-economico": {
     "links": {
-      "https://www.milomb.camcom.it/contributi-e-finanziamenti-ambiente": "Ambiente e sostenibilità",
-      "https://www.milomb.camcom.it/contributi-e-finanziamenti-credito": "Credito e finanza",
-      "https://www.milomb.camcom.it/contributi-e-finanziamenti-estero": "Internazionalizzazione",
-      "https://www.milomb.camcom.it/contributi-e-finanziamenti-turismo": "Turismo e commercio",
-      "https://www.milomb.camcom.it/bando-bike-to-work-city-logistics-2025-2026": "Vai al bando",
-      "https://www.milomb.camcom.it/bando-agevola-credito-2024": "Vai al bando",
-      "https://www.milomb.camcom.it/bando-design-e-legno-arredo": "Vai al bando",
-      "https://www.milomb.camcom.it/bando-design-e-legno-arredo-linea-start": "Vai al bando",
-      "https://www.milomb.camcom.it/bando-connessi-2027": "Vai al bando",
-      "https://www.milomb.camcom.it/bando-nuova-impresa-2026": "Vai al bando",
-      "https://www.milomb.camcom.it/bando-cantieri-metrotranvia-2026": "Vai al bando",
-      "https://www.milomb.camcom.it/negozi-e-botteghe-di-quartiere": "Vai al bando",
-      "https://www.milomb.camcom.it/portale-agevolazioni": "Accedi a tutte le info"
+      "https://www.milomb.camcom.it/bando-bike-to-work-city-logistics-2025-2026": "Bando Bike to work & city logistics 2025-2026",
+      "https://www.milomb.camcom.it/bando-agevola-credito-2024": "Bando Agevola credito 2024-2026",
+      "https://www.milomb.camcom.it/bando-design-e-legno-arredo": "BANDO DESIGN E LEGNO ARREDO",
+      "https://www.milomb.camcom.it/bando-design-e-legno-arredo-linea-start": "BANDO DESIGN E LEGNO ARREDO LINEA START",
+      "https://www.milomb.camcom.it/bando-connessi-2027": "Bando CONneSSI - Contributi per lo sviluppo di strategie digitali per i mercati globali - anno 2027",
+      "https://www.milomb.camcom.it/bando-nuova-impresa-2026": "Bando Nuova Impresa 2026",
+      "https://www.milomb.camcom.it/bando-cantieri-metrotranvia-2026": "Bando Cantieri Metrotranvia",
+      "https://www.milomb.camcom.it/negozi-e-botteghe-di-quartiere": "Bando Negozi e Botteghe di quartiere",
+      "https://www.milomb.camcom.it/portale-agevolazioni": "Come presentare una richiesta di contributo"
     },
-    "hash": "51aff29f30e7bcedec6fd501b1776c8d72fdb93154a2df4e09a5b458c997b116"
+    "hash": "36cb0d5cc509d673520f54462edc3bee5f99d414d8b8ff76f65aace9620028af"
   },
   "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese": {
     "links": {
-      "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese/convenzione-quadro-con-gli-intermediari-finanziari-per-l-attivazione-di-strumenti-finanziari-sul-programma-fesr-2021-2027-e-su-risorse-regionali": "Vai all'articolo",
-      "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese/convenzione-quadro-con-gli-operatori-del-microcredito-per-l-attivazione-di-strumenti-finanziari-sul-programma-fesr-2021-2027-e-su-risorse-regionali": "Vai all'articolo",
+      "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese/convenzione-quadro-con-gli-intermediari-finanziari-per-l-attivazione-di-strumenti-finanziari-sul-programma-fesr-2021-2027-e-su-risorse-regionali": "Vai all'articolo, Convenzione quadro con gli intermediari finanziari per l’attivazione di strumenti finanziari sul Programma FESR 2021-2027 e su risorse regionali",
+      "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese/convenzione-quadro-con-gli-operatori-del-microcredito-per-l-attivazione-di-strumenti-finanziari-sul-programma-fesr-2021-2027-e-su-risorse-regionali": "Vai all'articolo, Convenzione quadro con gli operatori del microcredito per l’attivazione di strumenti finanziari sul Programma FESR 2021-2027 e su risorse regionali",
       "https://www.bandi.regione.lombardia.it/servizi/home": "Tutti i bandi",
       "https://www.regione.lombardia.it/tutti-gli-avvisi": "Tutti gli avvisi",
+      "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese/bando-nord-ovest-tt---dalla-ricerca-al-mercato": "Bando Nord-Ovest TT – dalla ricerca al mercato. Programma interregionale per il trasferimento tecnologico",
       "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese/export-su-misura-2026--servizi-a-supporto-delle-imprese-per-l-accesso-ai-mercati-esteri": "Bando \"Export su Misura 2026: servizi a supporto delle imprese per l’accesso ai mercati esteri\"",
       "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese/re-impresa---modifiche-della-misura-e-proroga": "Re-impresa - Modifiche della misura e proroga dei termini",
       "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese/cerificazioni-industriali-avanzate": "Contributi per certificazioni industriali avanzate",
@@ -199,6 +163,6 @@
       "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese/basket-bond-lombardia---proroga-dei-termini": "Basket Bond Lombardia – Proroga dei termini",
       "https://www.regione.lombardia.it/attivita-produttive-imprese/sostegno-alle-imprese/contributi-per-la-partecipazione-delle-mpmi-a-fiere-internazionali-in-forma-aggregata": "Contributi per la partecipazione delle MPMI a fiere internazionali in forma aggregata - Edizione 2026-2028"
     },
-    "hash": "79dcbb3306ab61891c24c9d0bb91cf44da6f962f791322ffce4697b0f50a8da3"
+    "hash": "531b09be0a5f7a393a30ab960c91e549af49c843bf30cb33db268c57844dbfd7"
   }
 }
