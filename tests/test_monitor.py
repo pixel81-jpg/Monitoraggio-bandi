@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import unittest
 import monitor
 
@@ -165,6 +167,24 @@ class TestEmailTemplate(unittest.TestCase):
         self.assertIn("[TEST]", subject)
         self.assertIn("<!DOCTYPE html>", body)
         self.assertIn("Monitoraggio Bandi", body)
+
+
+class TestSitesConfig(unittest.TestCase):
+    def test_sites_json_contains_valid_unique_entries_and_euroinfosicilia(self):
+        sites_path = Path(__file__).resolve().parent.parent / monitor.SITES_FILE
+        sites = json.loads(sites_path.read_text(encoding="utf-8"))
+
+        self.assertIsInstance(sites, list)
+        urls = [s["url"] for s in sites]
+        self.assertEqual(len(urls), len(set(urls)), "URL duplicati in sites.json")
+        for site in sites:
+            self.assertTrue(site.get("name", "").strip())
+            self.assertTrue(site.get("url", "").startswith(("http://", "https://")))
+
+        self.assertIn(
+            {"name": "EuroInfoSicilia", "url": "https://www.euroinfosicilia.it/"},
+            sites,
+        )
 
 
 if __name__ == "__main__":

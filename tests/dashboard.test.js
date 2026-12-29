@@ -18,6 +18,7 @@ test("inferArea classifica correttamente Sicilia, Veneto, Lombardia e Nazionale"
   assert.equal(inferArea("Regione Siciliana - Home", "https://www.regione.sicilia.it/"), "Sicilia");
   assert.equal(inferArea("IRFIS", "https://www.irfis.it/"), "Sicilia");
   assert.equal(inferArea("Camera di Commercio del Sud Est Sicilia", "https://ctrgsr.camcom.gov.it/"), "Sicilia");
+  assert.equal(inferArea("EuroInfoSicilia", "https://www.euroinfosicilia.it/"), "Sicilia");
   assert.equal(inferArea("Camera di Commercio di Vicenza - Bandi", "https://www.vi.camcom.it/"), "Veneto");
   assert.equal(inferArea("Regione Veneto - Bandi", "https://bandi.regione.veneto.it/"), "Veneto");
   assert.equal(inferArea("Camera di Commercio Milano", "https://www.milomb.camcom.it/"), "Lombardia");
