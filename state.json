@@ -1,23 +1,21 @@
 {
   "https://www.regione.sicilia.it/": {
     "links": {
+      "https://www.regione.sicilia.it/la-regione-informa/fondi-ue-superato-target-spesa-fesr-schifani-sicilia-risultato-straordinario": "Fondi Ue, superato target di spesa del Fesr. Schifani: «Per la Sicilia è un risultato straordinario»",
       "https://www.regione.sicilia.it/la-regione-informa/bollo-auto-esenzione-anche-sicilia-fino-80-kw-prorogato-straccia-bollo": "Bollo auto esenzione anche sicilia fino 80 kw prorogato straccia bollo",
       "https://www.regione.sicilia.it/la-regione-informa/agricoltura-4-milioni-incentivare-percorsi-enoturismo": "Agricoltura 4 milioni incentivare percorsi enoturismo",
       "https://www.regione.sicilia.it/la-regione-informa/editoria-pubblicato-bando-milione-euro-libri-sulla-cultura-siciliana": "Editoria pubblicato bando milione euro libri sulla cultura siciliana",
       "https://dati.regione.sicilia.it/il-dati-sui-progetti-del-pnrr-della-regione-siciliana/": "I dati sui progetti del PNRR della Regione Siciliana",
       "https://www.regione.sicilia.it/la-regione-informa/avviso-pubblico-contributi-straordinari-danni-causati-ciclone-harry": "Avviso pubblico contributi straordinari danni causati ciclone harry"
     },
-    "hash": "961834f822b1d9f1d45d3464ab89d960925f70cb5126e4ad24f154b71b52d25d"
+    "hash": "939040ebc974941757ccdb789c44e96c3f6229aaf0eb8bf3f8196bedaf58bf56"
   },
   "https://www.regione.sicilia.it/la-regione-informa": {
     "links": {
-      "https://www.regione.sicilia.it/la-regione-informa/avviso-pubblico-concessione-contributi-compensare-danni-mancato-reddito-subiti-imprese-pesca-effetto-eventi-meteorologici-approvazione-elenchi-definitivi-istanze-ammissibili-non-0": "Avviso pubblico concessione contributi compensare danni mancato reddito subiti imprese pesca effetto eventi meteorologici approvazione elenchi definitivi istanze ammissibili non 0",
-      "https://www.regione.sicilia.it/la-regione-informa/editoria-pubblicato-bando-milione-euro-libri-sulla-cultura-siciliana": "Editoria pubblicato bando milione euro libri sulla cultura siciliana",
-      "https://www.regione.sicilia.it/la-regione-informa/circolare-n1-18062026-contributi-l-anno-2026-alle-organizzazioni-volontariato-iscritte-nell-elenco-territoriale-volontariato-protezione-civile-regione-siciliana": "Circolare n1 18062026 contributi l anno 2026 alle organizzazioni volontariato iscritte nell elenco territoriale volontariato protezione civile regione siciliana",
-      "https://www.regione.sicilia.it/la-regione-informa/avviso-n-272025-pr-fse-sicilia-2021-2027-nomina-commissione-valutazione-tecnica-istanze-ritenute-ammissibili-ai-sensi-articolo-8-paragrafo-82-richiamato-avviso": "Avviso n 272025 pr fse sicilia 2021 2027 nomina commissione valutazione tecnica istanze ritenute ammissibili ai sensi articolo 8 paragrafo 82 richiamato avviso",
-      "https://www.regione.sicilia.it/la-regione-informa/zes-decreto-ammissione-rendicontazione-overbooking-valere-pr-fesr-sicilia-2021-2027": "Zes decreto ammissione rendicontazione overbooking valere pr fesr sicilia 2021 2027"
+      "https://www.regione.sicilia.it/la-regione-informa/fondi-ue-superato-target-spesa-fesr-schifani-sicilia-risultato-straordinario": "Fondi ue superato target spesa fesr schifani sicilia risultato straordinario",
+      "https://www.regione.sicilia.it/la-regione-informa/avviso-pubblico-concessione-contributi-compensare-danni-mancato-reddito-subiti-imprese-pesca-effetto-eventi-meteorologici-approvazione-elenchi-definitivi-istanze-ammissibili-non-0": "Avviso pubblico concessione contributi compensare danni mancato reddito subiti imprese pesca effetto eventi meteorologici approvazione elenchi definitivi istanze ammissibili non 0"
     },
-    "hash": "34d8e7fa689adf8efff14d570af03b4e75987f6ec43d6f97dd643358294ae61e"
+    "hash": "f6bd6e764b90fabcd64361a53149d0470abee47261fa19bbab3515fa53ec95e0"
   },
   "https://www.regione.sicilia.it/istituzioni/regione/strutture-regionali/assessorato-attivita-produttive/dipartimento-attivita-produttive": {
     "links": {
@@ -35,13 +33,13 @@
       "https://www.mimit.gov.it/it/notizie-stampa/mimit-contributi-fino-a-150mila-euro-per-promuovere-allestero-i-marchi-collettivi-e-di-certificazione": "30 Dicembre 2026 Mimit: contributi fino a 150mila euro per promuovere all'estero i marchi collettivi e di certificazione Le domande potranno essere presentate dal 13 gennaio al 10 ",
       "https://www.mimit.gov.it/index.php/it/pnrr": "Scopri di più",
       "https://www.mimit.gov.it/it/impresa": "Impresa PMI, industria, startup, incentivi, cooperative, camere di commercio Scopri di più",
-      "https://www.mimit.gov.it/it/incentivi/automotive-accordi-per-linnovazione-nella-filiera": "Automotive Accordi per l’innovazione Leggi di più",
+      "https://www.mimit.gov.it/it/incentivi/pmi-operanti-nella-filiera-della-moda": "Moda Sostegno PMI filiera Leggi di più",
       "https://www.mise.gov.it/index.php/it/incentivi/agevolazioni-per-gli-investimenti-delle-pmi-in-beni-strumentali-nuova-sabatini": "Beni strumentali Accesso al credito Leggi di più",
       "https://www.fondidigaranzia.it/": "Fondo di Garanzia Accesso ai finanziamenti Leggi di più",
       "https://www.incentivitalia.gov.it/": "Incentivitalia.gov.it Trova gli incentivi su misura Leggi di più",
       "https://ecobonus.mise.gov.it/": "Ecobonus L'incentivo per la mobilità sostenibile Leggi di più"
     },
-    "hash": "28728144193214ceb07a1f501233937c1c7a506e1e6fdbae35a292be56e9d9b1"
+    "hash": "f6912e7e2b46edf5e405262ecaf2aecad3ecd29e7b43b8c48fc886149125c816"
   },
   "https://www.mimit.gov.it/index.php/it/incentivi-mise/incentivi-in-evidenza": {
     "links": {
@@ -112,18 +110,13 @@
     "hash": "ede6585a60f03ac74bd854804bd242e24e2713f211fa6c3f7eefc0c834103e01"
   },
   "https://ctrgsr.camcom.gov.it/": {
-    "links": {
-      "https://ctrgsr.camcom.gov.it/it/blog/sol-expo-2027-verona-28-febbraio-2-marzo-2027": "SOL EXPO 2027 a Verona: avviso per la partecipazione delle imprese del Sud Est Sicilia",
-      "https://ctrgsr.camcom.gov.it/it/blog/pesca-e-acquacoltura-due-percorsi-gratuiti-di-assistenza-tecnico-specialistica-con": "Pubblicati due avvisi PN FEAMPA 2021-2027 per percorsi online gratuiti dedicati a aggregazione di filiera, ittiturismo e pescaturismo.",
-      "https://ctrgsr.camcom.gov.it/it/blog/avviso-pubblico-anas-spa-invito-agli-operatori-economici-liscrizione-al-portale-acquisti": "Avviso pubblico ANAS S.p.A.: invito agli operatori economici per l'iscrizione al Portale Acquisti (Noleggio autoveicoli)"
-    },
-    "hash": "a4569a0968f79286501e2b899cf6c4fc088af6c6ff86bb66a30b9204f8ff8716"
+    "links": {},
+    "hash": "f78cf25c0660974d11cee3b92b620c7ceb2c04fe22bc136cece9c93995110519"
   },
   "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/": {
     "links": {
       "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/": "BANDI CONTRIBUTIVI E BANDI DI GARA",
       "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=188": "BANDO FIERE INTERNAZIONALI - ANNO 2026 (26FI) Termini presentazione domanda dal 02/12/2026 al 10/12/2026 Delibera n. del 19/11/2026",
-      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=187": "BANDO CULTURA FINANZIARIA - ANNO 2026 (26CF) PUBBLICATA LA GRADUATORIA DI AMMISSIONE Termini presentazione domanda dal 19/11/2026 al 26/11/2026 Delibera n. del 08/10/2026",
       "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=180": "Progetto CULTURA D'IMPRESA 2026 - agevolazioni per partecipazione al Master CUOA Termini presentazione domanda dal 10/04/2026 al 06/11/2026 Delibera n. Det. dir 2 n. 48 del 09/04/2",
       "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=186": "BANDO UNICO ANNUALE 2026 - CULTURA (26BUA_C) Pubblicato l'elenco delle iniziative con i punteggi per i criteri oggettivi (vedi Allegati). La Determinazione della Dirigente Area 2 n",
       "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=185": "Bando per concessione CONTRIBUTI A SUPPORTO DELLA FILIERA TURISTICA - ANNO 2026 (26FT) PUBBLICATA LA GRADUATORIA DI AMMISSIONE Termini presentazione domanda dal 01/10/2026 al 07/10",
@@ -132,10 +125,9 @@
       "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=178": "BANDO UNICO ANNUALE 2026 (26BUA) Pubblicate le graduatorie di ammissione (vedi Allegati). Le Determinazioni della Dirigente Area 2 n. 86, 87, 88, 89 e 90 del 31 luglio 2026 di appr",
       "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=177": "BANDO FIERE INTERNAZIONALI - ANNO 2025 (25FI) Pubblicata la modulistica di rendicontazione (vedi Allegati in fondo alla pagina) LA RENDICONTAZIONE VA INVIATA DOPO L'EFFETTIVA PARTE",
       "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=176": "BANDO UNICO ANNUALE 2025 - CULTURA E TURISMO (25BUA_CT) Pubblicate le graduatorie di ammissione e la modulistica di rendicontazione (vedi Allegati). La Determinazione della Dirigen",
-      "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi?id=166": "BANDO UNICO ANNUALE 2025 (25BUA) Pubblicata la modulistica di rendicontazione Pubblicate le graduatorie di ammissione (vedi Allegati). Determinazioni del Dirigente Area 2 n. 71, 72",
       "https://www.vi.camcom.it/it/bandi-contributivi-e-bandi-di-gara/bandi-contributivi-camera-vicenza/archivio-bandi-1": "ARCHIVIO BANDI anni precedenti (con procedimento concluso)"
     },
-    "hash": "38f9ef5cafd78ff02f49946eb8f8f8e892d1b176fd62a4253d6aaed4a529a9a6"
+    "hash": "6620ccafe9d24c0a265818848c624b2f967dde029f534fe6e648fe31f744e21b"
   },
   "https://bandi.regione.veneto.it/Public/Elenco?Tipo=1": {
     "links": {},
